@@ -4,20 +4,20 @@ const router = express.Router();
 router.get('/', async (req, res) => {
   const metrics = {
     model_name: "Random Forest Regressor",
-    mae: 217.7041,
-    rmse: 336.5636,
-    r2: 0.6671,
+    mae: 418.7675,
+    rmse: 621.8105,
+    r2: 0.4292,
     comparison: {
-      linear_regression: { mae: 393.8454, rmse: 503.0614, r2: 0.2562 },
-      random_forest: { mae: 217.7041, rmse: 336.5636, r2: 0.6671 }
+      linear_regression: { mae: 553.7139, rmse: 721.1980, r2: 0.2321 },
+      random_forest: { mae: 418.7675, rmse: 621.8105, r2: 0.4292 }
     },
     features: [
-      { name: "DayOfWeek", importance: 0.5856 },
-      { name: "DayOfYear", importance: 0.2445 },
-      { name: "Day", importance: 0.1180 },
-      { name: "Month", importance: 0.0288 },
-      { name: "Year", importance: 0.0230 },
-      { name: "OnPromotion", importance: 0.0000 }
+      { name: "DayOfWeek", importance: 0.4808 },
+      { name: "DayOfYear", importance: 0.2001 },
+      { name: "Day", importance: 0.1046 },
+      { name: "Month", importance: 0.0306 },
+      { name: "Year", importance: 0.0268 },
+      { name: "OnPromotion", importance: 0.1570 }
     ]
   };
   

@@ -38,7 +38,7 @@ print("\n" + "=" * 60)
 print("STEP 1: LOADING DATASET")
 print("=" * 60)
 
-df = pd.read_csv("data/sales.csv", sep='\t')
+df = pd.read_csv("data/train.csv")
 print(f"\nDataset loaded successfully!")
 print(f"Total Rows: {df.shape[0]:,}")
 print(f"Total Columns: {df.shape[1]}")
@@ -368,10 +368,10 @@ print("\n" + "=" * 60)
 print("STEP 13: FUTURE SALES FORECASTING")
 print("=" * 60)
 
-print("\nPredicting sales for the next 3 months (July - September 2017)...")
+print("\nPredicting sales for the next 3 months (August - November 2017)...")
 
 future_dates = pd.DataFrame({
-    'date': pd.date_range(start='2017-07-01', periods=90, freq='D')
+    'date': pd.date_range(start='2017-08-16', periods=90, freq='D')
 })
 future_dates['Year'] = future_dates['date'].dt.year
 future_dates['Month'] = future_dates['date'].dt.month
@@ -388,7 +388,7 @@ print(f"\nForecasted {len(future_predictions)} days")
 # --- Chart 6: Future Forecast ---
 plt.figure(figsize=(12, 5))
 plt.plot(future_dates['date'], future_predictions, color='purple', linewidth=2, marker='o', markersize=3)
-plt.title('Future Sales Forecast (July - September 2017)', fontsize=14, fontweight='bold')
+plt.title('Future Sales Forecast (August - November 2017)', fontsize=14, fontweight='bold')
 plt.xlabel('Date', fontsize=12)
 plt.ylabel('Predicted Sales ($)', fontsize=12)
 plt.grid(True, alpha=0.3)

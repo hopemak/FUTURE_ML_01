@@ -122,7 +122,7 @@ FUTURE_ML_01
 
 # 📊 Dataset
 
-The dataset contains over **1 million historical sales records** collected from multiple stores and product categories.
+The dataset contains over **3 million historical sales records** collected from multiple stores and product categories.
 
 | Feature     | Description         |
 | ----------- | ------------------- |
@@ -214,8 +214,8 @@ These engineered features significantly improve predictive performance.
 
 | Model             |        MAE |       RMSE |   R² Score |
 | ----------------- | ---------: | ---------: | ---------: |
-| Linear Regression |     393.85 |     503.06 |     0.2562 |
-| **Random Forest** | **217.70** | **336.56** | **0.6671** |
+| Linear Regression |     553.71 |     721.20 |     0.2321 |
+| **Random Forest** | **418.77** | **621.81** | **0.4292** |
 
 🏆 **Best Model:** Random Forest Regressor
 
