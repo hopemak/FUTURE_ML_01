@@ -64,6 +64,7 @@ def forecast():
         data = request.get_json()
         start_date_str = data['start_date']
         days = int(data['days'])
+        promo = max(0, int(data.get('onpromotion', 0)))
         
         start_date = datetime.strptime(start_date_str, "%Y-%m-%d")
         predictions = []
@@ -76,7 +77,7 @@ def forecast():
             day = current_date.day
             dayofweek = current_date.weekday()
             dayofyear = current_date.timetuple().tm_yday
-            onpromotion = 0
+            onpromotion = promo
             
             features = [[year, month, day, dayofweek, dayofyear, onpromotion]]
             pred = model.predict(features)[0]

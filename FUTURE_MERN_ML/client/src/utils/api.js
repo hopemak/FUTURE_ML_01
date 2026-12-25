@@ -9,8 +9,8 @@ export const api = axios.create({
   }
 });
 
-export const generateForecast = (startDate, days) => 
-  api.post('/forecast', { start_date: startDate, days });
+export const generateForecast = (startDate, days, onpromotion) => 
+  api.post('/forecast', { start_date: startDate, days, onpromotion });
 
 export const getForecastHistory = () => 
   api.get('/forecast/history');

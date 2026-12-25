@@ -28,21 +28,21 @@ export default function Dashboard() {
   const metricCards = [
     { 
       title: 'R2 Score', 
-      value: metrics?.r2?.toFixed(4) || '0.6671', 
+      value: metrics?.r2?.toFixed(4) || '0.4292', 
       icon: Target, 
       color: 'text-green-600',
       bg: 'bg-green-100'
     },
     { 
       title: 'MAE', 
-      value: metrics?.mae?.toFixed(2) || '217.70', 
+      value: metrics?.mae?.toFixed(2) || '418.77', 
       icon: TrendingDown, 
       color: 'text-blue-600',
       bg: 'bg-blue-100'
     },
     { 
       title: 'RMSE', 
-      value: metrics?.rmse?.toFixed(2) || '336.56', 
+      value: metrics?.rmse?.toFixed(2) || '621.81', 
       icon: Activity, 
       color: 'text-purple-600',
       bg: 'bg-purple-100'

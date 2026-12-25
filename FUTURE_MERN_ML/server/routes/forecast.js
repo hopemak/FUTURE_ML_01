@@ -5,11 +5,12 @@ const Forecast = require('../models/Forecast');
 
 router.post('/', async (req, res) => {
   try {
-    const { start_date, days } = req.body;
+    const { start_date, days, onpromotion = 0 } = req.body;
     
     const mlResponse = await axios.post(`${process.env.ML_SERVICE_URL}/forecast`, {
       start_date,
-      days
+      days,
+      onpromotion
     });
     
     if (!mlResponse.data.success) {

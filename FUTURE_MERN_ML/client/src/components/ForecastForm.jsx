@@ -3,15 +3,16 @@ import { Calendar, TrendingUp, Loader2 } from 'lucide-react';
 import { generateForecast } from '../utils/api';
 
 export default function ForecastForm({ onForecast }) {
-  const [startDate, setStartDate] = useState('2017-07-01');
+  const [startDate, setStartDate] = useState('2017-08-16');
   const [days, setDays] = useState(30);
+  const [promo, setPromo] = useState(0);
   const [loading, setLoading] = useState(false);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
     try {
-      const response = await generateForecast(startDate, parseInt(days));
+      const response = await generateForecast(startDate, parseInt(days), parseInt(promo) || 0);
       onForecast(response.data.forecast);
     } catch (error) {
       alert('Error generating forecast: ' + error.message);
@@ -52,6 +53,18 @@ export default function ForecastForm({ onForecast }) {
             <option value={30}>30 days</option>
             <option value={90}>90 days</option>
           </select>
+        </div>
+        <div>
+          <label className="block text-sm font-medium text-gray-700 mb-1">
+            Items on promotion per day
+          </label>
+          <input
+            type="number"
+            min="0"
+            value={promo}
+            onChange={(e) => setPromo(e.target.value)}
+            className="input-field"
+          />
         </div>
         <button
           type="submit"
